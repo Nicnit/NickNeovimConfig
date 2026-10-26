@@ -52,6 +52,8 @@ local function write_profile(profile_name, content)
       t:close()
     end
 
+    require("extras.git_exclude").exclude(root, { ".lazy.lua", ".lazy.lua.trust" })
+
     vim.notify("Setup " .. profile_name .. " profile. Restart Neovim to apply.", vim.log.levels.INFO)
   else
     vim.notify("Failed to write config. Check permissions.", vim.log.levels.ERROR)
