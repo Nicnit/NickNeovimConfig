@@ -20,6 +20,6 @@ Default file tree was disabled in favor on NeoTree
 
 # Misc
 
-Language support for TS, python, Cpp
+Language support for TS, Python, C/C++, Go, Rust, YAML, Docker. Pyright uses a project's `.venv` automatically when there is one. `.lazy.lua` files from the `:Setup*` profiles are kept out of git through the repo's `.git/info/exclude`, never committed
 
 :SetupWeb and similar for per project plugin profiles

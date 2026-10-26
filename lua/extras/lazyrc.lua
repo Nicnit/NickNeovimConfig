@@ -9,6 +9,8 @@ local root_markers = {
   "CMakeLists.txt",
   "compile_commands.json",
   "Makefile",
+  "Cargo.toml",
+  "go.mod",
 }
 
 local function start_path()
@@ -31,6 +33,8 @@ local function project_root()
   end
 end
 
+local LOCAL_FILES = { ".lazy.lua", ".lazy.lua.trust" }
+
 local function local_spec_allowed(root)
   local local_spec_path = root .. "/.lazy.lua"
   if vim.fn.filereadable(local_spec_path) ~= 1 then
@@ -39,6 +43,7 @@ local function local_spec_allowed(root)
 
   local trust_path = root .. "/.lazy.lua.trust"
   if vim.fn.filereadable(trust_path) == 1 then
+    require("extras.git_exclude").exclude(root, LOCAL_FILES)
     return true
   end
 
@@ -49,6 +54,7 @@ local function local_spec_allowed(root)
       f:write("trusted\n")
       f:close()
     end
+    require("extras.git_exclude").exclude(root, LOCAL_FILES)
     return true
   end
 
