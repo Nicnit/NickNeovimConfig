@@ -1,6 +1,5 @@
--- Moved from config folder
--- Suggested location: lua/plugins/project-setup.lua
--- (It is a bit heavy to keep inside config/keymaps.lua)
+-- :SetupWeb, :SetupUnity and :SetupObsidian write a .lazy.lua with extra plugins for the
+-- current project. Neovim asks whether to trust the file the next time it starts there.
 
 local root_markers = {
   ".lazy.lua",
@@ -32,7 +31,6 @@ end
 local function write_profile(profile_name, content)
   local root = get_project_root()
   local path = root .. "/.lazy.lua"
-  local trust_path = root .. "/.lazy.lua.trust"
 
   if vim.fn.filereadable(path) == 1 then
     if vim.fn.confirm("Overwrite existing .lazy.lua?", "&Yes\n&No", 2) ~= 1 then
@@ -45,16 +43,9 @@ local function write_profile(profile_name, content)
     f:write(content)
     f:close()
 
-    -- Auto-trust the file
-    local t = io.open(trust_path, "w")
-    if t then
-      t:write("trusted\n")
-      t:close()
-    end
+    require("extras.git_exclude").exclude(root, { ".lazy.lua" })
 
-    require("extras.git_exclude").exclude(root, { ".lazy.lua", ".lazy.lua.trust" })
-
-    vim.notify("Setup " .. profile_name .. " profile. Restart Neovim to apply.", vim.log.levels.INFO)
+    vim.notify("Setup " .. profile_name .. " profile. Restart Neovim and choose allow when asked.", vim.log.levels.INFO)
   else
     vim.notify("Failed to write config. Check permissions.", vim.log.levels.ERROR)
   end
@@ -81,13 +72,11 @@ return {
 profiles.Unity = [[
 return {
   { import = "lazyvim.plugins.extras.lang.dotnet" },
-  -- Correctly register Unity filetypes
   {
     "nvim-treesitter/nvim-treesitter",
     opts = function(_, opts)
       vim.list_extend(opts.ensure_installed or {}, { "c_sharp", "json", "xml" })
       
-      -- Register filetypes here or in a separate init block
       vim.filetype.add({
         extension = {
           asmdef = "json", asmref = "json", 
@@ -112,38 +101,16 @@ return {
 }
 ]]
 
-profiles.Cpp = [[
-return { { import = "lazyvim.plugins.extras.lang.clangd" } }
-]]
-
-profiles.Rust = [[
-return { { import = "lazyvim.plugins.extras.lang.rust" } }
-]]
-
-profiles.Go = [[
-return { { import = "lazyvim.plugins.extras.lang.go" } }
-]]
-
-profiles.LowLevel = [[
-return {
-  { import = "lazyvim.plugins.extras.lang.clangd" },
-  { import = "lazyvim.plugins.extras.dap.core" },
-}
-]]
-
 profiles.Obsidian = [[
 return {
-  -- 1. Core Languages
   { import = "lazyvim.plugins.extras.lang.typescript" },
   { import = "lazyvim.plugins.extras.lang.json" },
   { import = "lazyvim.plugins.extras.lang.markdown" },
 
-  -- 2. LSP Configuration (The "Brain")
   {
     "neovim/nvim-lspconfig",
     opts = {
       servers = {
-        -- Configure the TypeScript server (vtsls) to be smarter
         vtsls = {
           -- This ensures it uses the Obsidian types from your node_modules
           -- rather than the generic VSCode ones.
@@ -180,11 +147,10 @@ return {
 -- COMMANDS
 -- ==========================================
 
--- Registers: :SetupWeb, :SetupUnity, :SetupCpp, etc.
 for name, content in pairs(profiles) do
   vim.api.nvim_create_user_command("Setup" .. name, function()
     write_profile(name, content)
   end, {})
 end
 
-return {} -- Return empty table if this file is loaded as a plugin spec
+return {}

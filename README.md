@@ -1,25 +1,25 @@
-#Using: 💤 LazyVim
+# NickNeovimConfig
 
-Personal setup. Will update it. Based on LazyVim Starter setup.
+My personal Neovim setup, built on [LazyVim](https://www.lazyvim.org).
 
-# Personal Neovim Config
-Personal setup based on LazyVim Starter. For simple workflow. Will likely update the low level profile.
+## Dependencies
 
-## Plugins
+Neovim 0.11.2+, git, C compiler, Node, Go, Python 3, ripgrep, fd, a [Nerd Font](https://www.nerdfonts.com), and Pandoc
 
-## [Leetcode.nvim](https://github.com/kawre/leetcode.nvim)
-Leetcode using :Leet
+```sh
+mv ~/.config/nvim ~/.config/nvim.bak
+git clone https://github.com/Nicnit/NickNeovimConfig.git ~/.config/nvim
+nvim
+```
 
-## [Themery](https://github.com/zaldih/themery.nvim)
-Change the theme using :Themery
+## Contents
 
-## Lazyrc
-For .lazy.lua
-## NeoTree
-Default file tree was disabled in favor on NeoTree
+- **Language support:** TypeScript, Python, C/C++, Go, Rust, YAML, Docker. Pyright picks up a project's `.venv` by itself.
+- **Files:** Neo-tree on `<leader>e`. Harpoon: `<leader>a`
+- See lua/plugins
 
-# Misc
+## Updating
 
-Language support for TS, Python, C/C++, Go, Rust, YAML, Docker. Pyright uses a project's `.venv` automatically when there is one. `.lazy.lua` files from the `:Setup*` profiles are kept out of git through the repo's `.git/info/exclude`, never committed
+Run `:Lazy updaten`
 
-:SetupWeb and similar for per project plugin profiles
+

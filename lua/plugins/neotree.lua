@@ -1,7 +1,7 @@
 return {
   "nvim-neo-tree/neo-tree.nvim",
   branch = "v3.x",
-  -- VERY IMPORTANT: Disable lazy loading so it can hijack netrw on startup
+  -- loads at startup so `nvim <folder>` opens it
   lazy = false,
   keys = {
     { "<leader>e", "<cmd>Neotree toggle<cr>", desc = "Explorer NeoTree" },
@@ -12,7 +12,6 @@ return {
       width = 30,
     },
     filesystem = {
-      -- This is the specific setting that replaces netrw
       hijack_netrw_behavior = "open_default",
       use_libuv_file_watcher = true,
     },

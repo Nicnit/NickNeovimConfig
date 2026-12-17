@@ -4,8 +4,6 @@ return {
     lazy = false,
     opts = {
       themes = {
-        -- Here you list the themes you want to show up in the menu
-        --       "desert",
         "tokyonight",
         "gruvbox",
         "everforest",
@@ -33,10 +31,10 @@ return {
         vim.api.nvim_set_hl(0, "LspReferenceRead", { bg = "none" })
         vim.api.nvim_set_hl(0, "LspReferenceWrite", { bg = "none" })
       ]],
-      livePreview = true, -- See the theme change as you scroll
+      livePreview = true,
     },
   },
-  -- We also need to make sure the plugins for those themes are installed
+  -- theme plugins
   {
     "ellisonleao/gruvbox.nvim",
     opts = {
@@ -54,7 +52,8 @@ return {
     },
   },
   {
-    "sainnhe/everforest",
+    "neanias/everforest-nvim",
+    main = "everforest",
     opts = {
       background = "hard",
       transparent_background_level = 2,

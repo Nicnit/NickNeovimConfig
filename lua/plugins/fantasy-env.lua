@@ -1,7 +1,3 @@
--- ============================================================================
--- PLUGIN CONFIGURATIONS
--- ============================================================================
-
 return {
   -- Environment: Falling Autumn Leaves
   -- DOESN'T WORK WITH TRANSPARENT BACKGROUND
@@ -72,35 +68,6 @@ return {
         cancel_on_new = false,
       },
       shake = { mode = "none" },
-    },
-  },
-
-  -- Autocompletion Control: Silence menus while writing prose
-  {
-    "saghen/blink.cmp",
-    opts = {
-      completion = {
-        ghost_text = { enabled = false },
-        menu = {
-          auto_show = function(ctx)
-            return vim.bo.filetype ~= "markdown"
-          end,
-        },
-      },
-      keymap = {
-        preset = "super-tab",
-        ["<Tab>"] = { "select_and_accept", "snippet_forward", "fallback" },
-        ["<CR>"] = { "fallback" },
-      },
-      sources = {
-        default = { "lsp", "path", "snippets", "buffer", "markdown" },
-        providers = {
-          markdown = {
-            name = "RenderMarkdown",
-            module = "render-markdown.integ.blink",
-          },
-        },
-      },
     },
   },
 

@@ -9,7 +9,6 @@ data
 
 #Recommended
 # Package Manager folders
-/lazy-lock.json # OPTIONAL: Keep this if you want reproducible builds
 /doc/tags
 
 # Local State
@@ -23,6 +22,9 @@ undo/
 .venv/
 node_modules/
 .ipynb_checkpoints/
+
+# AI tool state
+.omo/
 
 # System files
 .DS_Store

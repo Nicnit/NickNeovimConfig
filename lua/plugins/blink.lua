@@ -18,5 +18,12 @@ return {
       ["<Tab>"] = { "select_and_accept", "snippet_forward", "fallback" },
       ["<CR>"] = { "fallback" },
     },
+    -- LazyVim appends this to its own default sources
+    sources = {
+      default = { "markdown" },
+      providers = {
+        markdown = { name = "RenderMarkdown", module = "render-markdown.integ.blink" },
+      },
+    },
   },
 }

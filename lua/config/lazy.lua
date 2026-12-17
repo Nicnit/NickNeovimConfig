@@ -30,7 +30,6 @@ require("lazy").setup({
     { import = "lazyvim.plugins.extras.lang.docker" },
     { "nvim-mini/mini.pairs", opts = {} },
     { import = "lazyvim.plugins.extras.coding.luasnip" },
-    { import = "extras.lazyrc" },
     -- import/override with your plugins
     { import = "plugins" },
     {
